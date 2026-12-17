@@ -1,0 +1,60 @@
+[project]
+name = "agentkit"
+version = "0.0.1"
+description = "A from-scratch agentic SDK, built while learning 'An Illustrated Guide to AI Agents'."
+readme = "README.md"
+requires-python = ">=3.12"
+# Like the book's TinyAgent, the core SDK depends only on the Python standard library.
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.26.0"]
+rich = ["rich>=14.0.0"]
+
+[project.scripts]
+agentkit = "agentkit.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+notebooks = [
+    "jupyterlab>=4.3",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+    "rich>=14.0.0",
+    "mcp>=1.26.0",
+    "pydantic-ai-slim[openai]>=2.82",
+]
+
+[tool.uv]
+default-groups = ["dev", "notebooks"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["stage2_sdk/src/agentkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["stage2_sdk/tests"]
+markers = [
+    "m1: S2-M1 core types & LLM client",
+    "m2: S2-M2 memory",
+    "m3: S2-M3 tools",
+    "m4: S2-M4 agent loop",
+    "m5: S2-M5 planners",
+    "m6: S2-M6 skills & MCP",
+    "m7: S2-M7 tracing & trajectories",
+    "m8: S2-M8 evaluation",
+    "m9: S2-M9 multi-agent",
+    "m10: S2-M10 guardrails & safety",
+    "m11: S2-M11 packaging & DX",
+    "m12: S2-M12 agentic loop patterns",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["docs/refs"]

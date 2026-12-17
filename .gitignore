@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# The cloned reference repo has its own git history
+docs/refs/illustrated-guide-to-ai-agents/
+
+# Agent runtime artifacts
+traces/
+*.jsonl
+stage1_foundations/workspace/
