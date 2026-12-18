@@ -5,6 +5,7 @@ Usage:
     python scripts/progress.py done M03        # tick an item manually
     python scripts/progress.py undo M03        # untick an item
     python scripts/progress.py verify S2-M1    # run that milestone's tests, tick if green
+    python scripts/progress.py verify S4-P01   # same for a Stage 4 module (P01–P11)
     python scripts/progress.py next            # show the next unticked item
 
 Items are lines in PROGRESS.md that look like:
@@ -27,6 +28,7 @@ STAGES = {
     "Stage 1 · Foundations": lambda i: re.fullmatch(r"M\d+[a-z]?", i, re.IGNORECASE) is not None,
     "Stage 2 · SDK": lambda i: i.startswith("S2-"),
     "Stage 3 · Agents": lambda i: i.startswith("S3-"),
+    "Stage 4 · Production": lambda i: i.startswith("S4-"),
 }
 
 
@@ -81,21 +83,24 @@ def status() -> None:
 
 
 def verify(item_id: str) -> int:
-    """Run the spec tests for a Stage 2 milestone and tick it if they pass."""
-    m = re.fullmatch(r"S2-M(\d+)", item_id.upper())
-    if not m:
-        print("verify only works for Stage 2 milestones (e.g. S2-M1).")
-        print("Stage 1 is ticked by complete('Mxx') in the notebooks; Stage 3 with `done`.")
+    """Run the spec tests for a Stage 2 milestone (S2-Mn) or Stage 4 module (S4-Pnn) and tick it if they pass."""
+    item_id = item_id.upper()
+    if m := re.fullmatch(r"S2-M(\d+)", item_id):
+        marker, tests = f"m{m[1]}", ROOT / "stage2_sdk" / "tests"
+    elif (m := re.fullmatch(r"S4-P(\d+)", item_id)) and int(m[1]) <= 11:
+        marker, tests = f"p{int(m[1])}", ROOT / "stage4_production" / "tests"
+    else:
+        print("verify works for Stage 2 milestones (e.g. S2-M1) and Stage 4 modules S4-P01 … S4-P11.")
+        print("Stage 1 is ticked by complete('Mxx') in the notebooks; Stage 3 and S4-P12 with `done`.")
         return 2
-    marker = f"m{m[1]}"
-    cmd = [sys.executable, "-m", "pytest", "-m", marker, "-q", str(ROOT / "stage2_sdk" / "tests")]
+    cmd = [sys.executable, "-m", "pytest", "-m", marker, "-q", str(tests)]
     print("$", " ".join(cmd))
     code = subprocess.call(cmd, cwd=ROOT)
     if code == 0:
-        set_done(item_id.upper(), note="(spec tests green)")
-        print(f"✅ {item_id.upper()} verified and ticked.")
+        set_done(item_id, note="(spec tests green)")
+        print(f"✅ {item_id} verified and ticked.")
     else:
-        print(f"❌ {item_id.upper()} not green yet. Keep going!")
+        print(f"❌ {item_id} not green yet. Keep going!")
     return code
 
 

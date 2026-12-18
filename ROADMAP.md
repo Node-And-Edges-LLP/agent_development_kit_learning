@@ -9,6 +9,12 @@
  (notebooks, scrappy, fast)  ──▶  (package, tested, designed)  ──▶  (apps built on our SDK)
  stage1_foundations/              stage2_sdk/  → `agentkit`         stage3_agents/
  builds a prototype `tiny/`       re-engineers `tiny/` properly     single · multi · specialized
+                                                                          │
+                                                                          ▼
+                                                    STAGE 4 · PRODUCTION
+                                                    (operate it for real)
+                                                    stage4_production/ → `prodkit`
+                                                    harness · durability · security · evals · ops · serving
 ```
 
 Each stage has a different job:
@@ -18,6 +24,7 @@ Each stage has a different job:
 | **1. Foundations** | a student | understanding | 19 notebooks plus a throwaway prototype package `stage1_foundations/tiny/` | every notebook's checks are green ✅ |
 | **2. SDK** | a library engineer | design, correctness, ergonomics | the `agentkit` package with tests | `pytest -m mN` is green for each milestone |
 | **3. Agents** | an application engineer | solving real problems | 8 agents built **only** on `agentkit` | acceptance criteria + eval set pass |
+| **4. Production** | a production / platform engineer | reliability, security, operability | `prodkit` (11 modules) + a productionized Stage 3 agent | `pytest -m pN` green + capstone game day passed |
 
 Progress is tracked in [PROGRESS.md](PROGRESS.md). Run `uv run python scripts/progress.py` to see where you are.
 
@@ -109,7 +116,34 @@ baseline pass rate.
 
 ---
 
-## Suggested pacing (≈ 10–12 weeks at 6–8 h/week)
+## Stage 4: Production agent engineering (`prodkit`)
+
+*([research note](docs/research/production-agent-engineering.md), [stage README](stage4_production/README.md))*
+
+Stage 4 deepens concepts you already met (M15, S2-M1/M7/M10/M12, S3-08) to production standard. It doesn't repeat fundamentals.
+Every module follows **🧠 Theory → 🛠️ From-scratch implementation → ✅ Spec tests → 🔌 Production integration → 💥 Failure simulation**.
+`prodkit` is stdlib-only and talks to models through a tiny wire contract, so each module is testable on its own. The capstone wires it all into your `agentkit` agent.
+
+| # | Module | Concepts (of the 22 in the research note) | Deepens | Spec tests |
+|---|---|---|---|---|
+| S4-P01 | Production agent harness | harness engineering (lifecycle, middleware, hooks, interceptors, runtime policies) | M17, S2-M4, S2-M10 | `pytest -m p1` |
+| S4-P02 | Advanced context & memory engineering | context engineering (budgeting, assembly, compaction, isolation) · memory consolidation, decay, conflicts, provenance | M04, M05, S2-M2 | `pytest -m p2` |
+| S4-P03 | Async runtime & concurrency | async tools, parallel execution, cancellation, backpressure | S2-M3 | `pytest -m p3` |
+| S4-P04 | Durable execution & state management | checkpointing, pause/resume, crash recovery, replay · event sourcing, versioning, concurrency control · persistent approvals | M16, S2-M12 | `pytest -m p4` |
+| S4-P05 | Fault tolerance & reliable tool execution | backoff + jitter, retry budgets, circuit breakers, degradation · idempotency, sagas/compensation | M15, S2-M1, S2-M3 | `pytest -m p5` |
+| S4-P06 | Model gateway & performance optimization | routing, fallback, provider abstraction, capability negotiation · caching, cascades, execution budgets | S2-M1, S2-M7 | `pytest -m p6` |
+| S4-P07 | Security, identity & governance | prompt-injection defence by design, exfiltration, tool poisoning · RBAC, scoped audience-bound credentials, agent identities, tenant boundaries · audit trails, retention, autonomy levels, kill switches | M15, S2-M10 | `pytest -m p7` |
+| S4-P08 | Advanced evaluation & verification | trajectory evaluation, repeated trials (pass@k vs pass^k), regression gates, adversarial testing | M11, S2-M8, S3-08 | `pytest -m p8` |
+| S4-P09 | Observability & AgentOps | distributed tracing, structured logging, metrics · versioning, shadow, canary, rollback | M15, S2-M7 | `pytest -m p9` |
+| S4-P10 | Distributed agents, MCP & A2A | task queues, worker pools, leases, scheduling · JSON-RPC, A2A Agent Cards & task states, MCP authorization discovery | M08, M12, S2-M6, S2-M9 | `pytest -m p10` |
+| S4-P11 | Deployment, scaling & reliability | REST + SSE serving, background jobs, horizontal-scaling readiness, tenant quotas · SLOs/SLIs, burn-rate alerts, load & chaos testing | none (new) | `pytest -m p11` |
+| S4-P12 | Enterprise production capstone | all of the above, applied to a Stage 3 agent + game day | Stage 3 | manual (`done S4-P12`) |
+
+**Stage 4 exit criteria:** all `p1`…`p11` tests green, and the capstone passes its production-readiness review and game day.
+
+---
+
+## Suggested pacing (≈ 10–12 weeks at 6–8 h/week for Stages 1–3, plus ≈ 6 weeks for Stage 4)
 
 | Weeks | Focus |
 |---|---|
@@ -118,6 +152,7 @@ baseline pass rate.
 | 5 | M11–M17 (eval, multi-agent, multimodal, coding, production, loop patterns, frameworks) |
 | 6–8 | Stage 2 milestones M1–M12 |
 | 9–12 | Stage 3: two single agents, one multi-agent system, one specialized agent (do the rest as you like) |
+| 13–18 | Stage 4: P01–P05 in order, then P06–P11 by interest, then the P12 capstone |
 
 > 🔄 **This roadmap is a living document.** The field moves fast. New topics are added following
 > [docs/guides/updating-the-curriculum.md](docs/guides/updating-the-curriculum.md) and logged in [docs/CHANGELOG.md](docs/CHANGELOG.md).
@@ -131,4 +166,5 @@ tiny/tools.py ─────► agentkit/tools.py ─────► S3-03, S3-
 tiny/planning.py ──► agentkit/planning.py ──► S3-04 (plan & reflect)
 tiny/multi_agent ──► agentkit/multi_agent ──► S3-04, S3-05
 tiny/production ───► agentkit/guardrails ───► S3-05, S3-06
+agentkit + Stage 3 ─► prodkit (Stage 4) ────► P12 capstone: a productionized Stage 3 agent
 ```

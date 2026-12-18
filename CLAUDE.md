@@ -9,9 +9,9 @@ This repo is a **learning journey**: the user is learning to build an agentic SD
    By default give, in order: a conceptual hint → a pointer to the relevant docstring or check → a pseudo-code
    sketch → (only if still stuck and asked) code.
 2. The `TODO` bodies in `stage1_foundations/*.ipynb` (`%%writefile tiny/...` cells) and the
-   `raise NotImplementedError` stubs in `stage2_sdk/src/agentkit/` are the learner's work. Review them, don't overwrite them.
+   `raise NotImplementedError` stubs in `stage2_sdk/src/agentkit/` and `stage4_production/src/prodkit/` are the learner's work. Review them, don't overwrite them.
 3. Never edit `docs/refs/` (third-party reference clone). Read it freely for explanations.
-4. Never change a spec test in `stage2_sdk/tests/` just to make it pass. If a test seems wrong, explain why and
+4. Never change a spec test in `stage2_sdk/tests/` or `stage4_production/tests/` just to make it pass. If a test seems wrong, explain why and
    let the user decide. Record agreed design changes in `stage2_sdk/DESIGN.md` → Decision log.
 5. Keep the core SDK **stdlib-only** (optional extras: `mcp`, `rich`).
 
@@ -43,7 +43,7 @@ Agentic AI changes month to month. The learner relies on you for **factual, up-t
 | "where am I?" / "status" | run `uv run python scripts/progress.py`, summarise, suggest the next step |
 | "next" | read PROGRESS.md, open the next module's notebook / test file, give a 5-line briefing: objectives, key concept, first TODO |
 | "review my Mxx" | read the user's `tiny/*.py` (or the notebook cells) for that module; point out bugs, edge cases, style. Hints, not rewrites |
-| "check S2-Mx" | run `uv run python scripts/progress.py verify S2-Mx`; explain failures without writing the fix |
+| "check S2-Mx" / "check S4-Pnn" | run `uv run python scripts/progress.py verify <id>`; explain failures without writing the fix |
 | "quiz me on Mxx" | ask 3–5 conceptual questions (from the notebook's Reflect section + the book chapter), one at a time, then give feedback |
 | "explain <concept>" | explain it, connect it to the user's own `tiny/` / `agentkit` code and the book chapter in `docs/refs/` |
 | "journal Mxx" | help draft `docs/notes/Mxx.md` from the template by asking the user questions, in their words |
@@ -56,6 +56,8 @@ Agentic AI changes month to month. The learner relies on you for **factual, up-t
   `_support.py` provides `check`, `live`, `complete`, `ScriptedLLM`, `llm_config`.
 - `complete("Mxx")` in a notebook ticks PROGRESS.md when all checks pass. `scripts/progress.py done|undo|verify` does it from the CLI.
 - Stage 2 tests: `uv run pytest -m m<N>`; milestones build on each other in order.
+- Stage 4 (`prodkit`, stdlib-only, no `agentkit` import): `uv run pytest -m p<N>` / `progress.py verify S4-Pnn`. Guides in `stage4_production/guides/`,
+  contract in `stage4_production/DESIGN.md`, sources in `docs/research/production-agent-engineering.md`. `prodkit.testing` is provided.
 - LLM config lives in the repo-root `.env` (template `.env.example`); default is local Ollama.
 - Book ↔ module mapping: `docs/README.md`. roadmap.sh ↔ module mapping: `ROADMAP.md`.
 - Every notebook is authored as a script in `scripts/curriculum/modules/` (originals in `core_m*.py`) using `scripts/curriculum/nbtools.py`

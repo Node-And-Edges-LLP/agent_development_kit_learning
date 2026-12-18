@@ -6,9 +6,9 @@ A hands-on learning repository. We follow
 [roadmap.sh AI Agents roadmap](docs/refs/ai-agents.pdf), and end up with our **own agentic SDK** plus real agents built on it.
 
 ```
- STAGE 1 · FOUNDATIONS         STAGE 2 · THE SDK              STAGE 3 · REAL AGENTS
- 19 notebooks             ──▶  `agentkit` package        ──▶  8 agents on agentkit
- learn by building tiny/       spec-driven, 118 tests         single · multi · specialized
+ STAGE 1 · FOUNDATIONS     STAGE 2 · THE SDK         STAGE 3 · REAL AGENTS       STAGE 4 · PRODUCTION
+ 19 notebooks         ──▶  `agentkit` package   ──▶  8 agents on agentkit   ──▶  `prodkit`: 11 modules + capstone
+ learn by building tiny/   spec-driven tests         single · multi · special.   durable · secure · observable · served
 ```
 
 📍 **Where am I?** → [PROGRESS.md](PROGRESS.md) · **What's the plan?** → [ROADMAP.md](ROADMAP.md)
@@ -39,7 +39,7 @@ uv run python scripts/progress.py
 
 ```
 agent_development_kit/
-├── ROADMAP.md                 the 3-stage learning plan, mapped to book chapters + roadmap.sh topics
+├── ROADMAP.md                 the 4-stage learning plan, mapped to book chapters + roadmap.sh topics
 ├── PROGRESS.md                checklist ticked by notebooks / scripts (your progress)
 ├── CLAUDE.md                  makes Claude Code act as your tutor in this repo
 ├── scripts/progress.py        status · next · done · verify (runs Stage 2 milestone tests)
@@ -55,7 +55,8 @@ agent_development_kit/
 │   ├── src/agentkit/
 │   ├── tests/                 pytest -m m1 … m12
 │   └── examples/
-└── stage3_agents/             8 project briefs (docs Q&A, research team, coding agent, …)
+├── stage3_agents/             8 project briefs (docs Q&A, research team, coding agent, …)
+└── stage4_production/         prodkit: DESIGN.md, guides/, stubs in src/prodkit, spec tests (pytest -m p1 … p11)
 ```
 
 ## How progress works
@@ -65,6 +66,7 @@ agent_development_kit/
 | 1 | all ✅ checks green in a notebook → `complete("M03")` | ticks `PROGRESS.md` automatically |
 | 2 | `uv run python scripts/progress.py verify S2-M3` | runs `pytest -m m3`, ticks when green |
 | 3 | meeting the brief's acceptance criteria → `progress.py done S3-01` | manual tick |
+| 4 | `uv run python scripts/progress.py verify S4-P01` (P12 capstone: `done S4-P12`) | runs `pytest -m p1`, ticks when green |
 
 ## Principles
 

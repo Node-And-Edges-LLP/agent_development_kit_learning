@@ -6,6 +6,7 @@
 > ```powershell
 > uv run python scripts/progress.py              # show status
 > uv run python scripts/progress.py verify S2-M1 # run milestone tests, tick if green
+> uv run python scripts/progress.py verify S4-P01 # same for Stage 4
 > uv run python scripts/progress.py done S3-01   # tick manually
 > ```
 
@@ -56,6 +57,21 @@
 - [ ] **S3-06**: Coding agent CLI (specialized) <!-- id:S3-06 -->
 - [ ] **S3-07**: Log & incident investigator (specialized) <!-- id:S3-07 -->
 - [ ] **S3-08**: AgentOps eval harness (specialized) <!-- id:S3-08 -->
+
+## Stage 4: Production agent engineering (`stage4_production/`)
+
+- [ ] **S4-P01**: Production agent harness <!-- id:S4-P01 -->
+- [ ] **S4-P02**: Advanced context & memory engineering <!-- id:S4-P02 -->
+- [ ] **S4-P03**: Async runtime & concurrency <!-- id:S4-P03 -->
+- [ ] **S4-P04**: Durable execution & state management <!-- id:S4-P04 -->
+- [ ] **S4-P05**: Fault tolerance & reliable tool execution <!-- id:S4-P05 -->
+- [ ] **S4-P06**: Model gateway & performance optimization <!-- id:S4-P06 -->
+- [ ] **S4-P07**: Security, identity & governance <!-- id:S4-P07 -->
+- [ ] **S4-P08**: Advanced evaluation & verification <!-- id:S4-P08 -->
+- [ ] **S4-P09**: Observability & AgentOps <!-- id:S4-P09 -->
+- [ ] **S4-P10**: Distributed agents, MCP & A2A <!-- id:S4-P10 -->
+- [ ] **S4-P11**: Deployment, scaling & reliability <!-- id:S4-P11 -->
+- [ ] **S4-P12**: Enterprise production capstone <!-- id:S4-P12 -->
 
 ## 📝 Log
 

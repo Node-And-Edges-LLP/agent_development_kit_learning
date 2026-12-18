@@ -32,3 +32,4 @@
 | *(audit gaps: A2A, IoA, ToM, ETO)* | [research/multi-agent-protocols.md](research/multi-agent-protocols.md) | M12 | M9 |
 | *(audit gaps: red-teaming, toxicity/bias)* | [research/safety-red-teaming.md](research/safety-red-teaming.md) | M15 | M10 |
 | bonus guides (harnesses, Gemma 4) + frameworks | [research/frameworks-and-harnesses.md](research/frameworks-and-harnesses.md) | M17, M02b | n/a |
+| *(learner proposal: production agent engineering)* | [research/production-agent-engineering.md](research/production-agent-engineering.md) | n/a | Stage 4 P01–P12 (`prodkit`) |

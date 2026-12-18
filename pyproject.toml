@@ -36,10 +36,11 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["stage2_sdk/src/agentkit"]
+packages = ["stage2_sdk/src/agentkit", "stage4_production/src/prodkit"]
 
 [tool.pytest.ini_options]
-testpaths = ["stage2_sdk/tests"]
+testpaths = ["stage2_sdk/tests", "stage4_production/tests"]
+pythonpath = ["stage4_production/src"]
 markers = [
     "m1: S2-M1 core types & LLM client",
     "m2: S2-M2 memory",
@@ -53,6 +54,17 @@ markers = [
     "m10: S2-M10 guardrails & safety",
     "m11: S2-M11 packaging & DX",
     "m12: S2-M12 agentic loop patterns",
+    "p1: S4-P01 harness",
+    "p2: S4-P02 context & memory",
+    "p3: S4-P03 async runtime",
+    "p4: S4-P04 durable execution & state",
+    "p5: S4-P05 fault tolerance & reliable tools",
+    "p6: S4-P06 model gateway & performance",
+    "p7: S4-P07 security, identity & governance",
+    "p8: S4-P08 advanced evaluation",
+    "p9: S4-P09 observability & AgentOps",
+    "p10: S4-P10 distributed agents, MCP & A2A",
+    "p11: S4-P11 deployment, scaling & reliability",
 ]
 
 [tool.ruff]
