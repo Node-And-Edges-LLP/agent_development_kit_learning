@@ -69,6 +69,12 @@ Every module keeps the standard shape:
 `header()` (objectives, reads, roadmap topics) → 🧠 concept → 🛠️ `%%writefile tiny/<file>.py` with `TODO` + `raise NotImplementedError`
 → ✅ offline `check()` cells using `ScriptedLLM` → 🔬 `live()` cell → `footer()` (reflection questions, *Toward Stage 2*, `complete("Mnn")`).
 
+### Module format (since 2026-12-21)
+Every exercise gets `task_card(...)` → the stub cell → `hints(concept, approach, pseudo_code)` → a check cell using
+`expect(actual, expected, what)` and `check(..., hint=...)`. Concept sections cover why it matters, an analogy, a diagram, a worked example,
+misconceptions and dated sources. Add a "🧪 Try it first" cell before unfamiliar APIs, and end with `takeaways(...)` before `footer(...)`.
+Hints stop at pseudo-code: never a full solution in a notebook. M00 and M01 are the reference examples.
+
 ### Extending an existing notebook
 All modules' sources live in `scripts/curriculum/modules/` (`core_m00_m05.py`, `core_m06_m10.py`, `core_m11_m15.py`, plus one file per later module).
 Edit the source, mark new sections with 🆕, then:

@@ -1,6 +1,13 @@
 # Research note: Agent-to-agent protocols and multi-agent concepts
 
-> **Last verified:** 2026-12-17 · **Status:** current · **Feeds:** Stage 1 **M12** (extension) · Closes gap 13
+> **Last verified:** 2026-12-21 · **Status:** current · **Feeds:** Stage 1 **M12** (extension) · Closes gap 13
+
+**Re-verified 2026-12-21 against the [live spec](https://a2a-protocol.org/latest/specification/) (latest = 1.0.0) and [releases](https://github.com/a2aproject/A2A/releases) (latest v1.0.1, 28 May 2026):**
+- TaskState enum: `TASK_STATE_SUBMITTED`, `WORKING`, `INPUT_REQUIRED`, `AUTH_REQUIRED`, `COMPLETED`, `FAILED`, `CANCELED`, `REJECTED` (plus `UNSPECIFIED`). This resolves the ⚠️ below.
+- AgentSkill required fields: `id`, `name`, `description`, `tags`; optional `examples`, `inputModes`, `outputModes`, `securityRequirements` (§4.4.5).
+- Agent Card well-known URI: `https://{server_domain}/.well-known/agent-card.json` (§8.2).
+- Bindings: JSON-RPC, gRPC, HTTP+JSON/REST, plus custom-binding guidelines.
+- Multi-agent cost: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (13 Jun 2025): agents ≈4× chat tokens, multi-agent ≈15×; +90.2% over single-agent on their internal research eval; a poor fit for tightly coupled tasks such as most coding.
 
 ## A2A (Agent2Agent)
 - Started by Google (April 2025), now governed under the **Linux Foundation**. **v1.0.0** was released 2026-03-12 and **v1.0.1** 2026-05-28

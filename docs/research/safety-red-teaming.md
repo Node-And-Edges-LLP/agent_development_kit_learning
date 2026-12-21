@@ -1,6 +1,11 @@
 # Research note: Red-teaming and toxicity/bias guardrails
 
-> **Last verified:** 2026-12-17 · **Status:** current · **Feeds:** Stage 1 **M15** (extension) · Closes gap 6
+> **Last verified:** 2026-12-21 · **Status:** current · **Feeds:** Stage 1 **M15** (extension) · Closes gap 6
+
+⚠️ **New edition (checked 2026-12-21):** the OWASP Top 10 for LLM Applications **2026** was published on 4 Aug 2026
+([project README](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10)). It replaces the 2025 list: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure,
+LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure,
+LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling. Cite items as `LLMnn:2026`. (`docs/research/production-agent-engineering.md` still cites the 2025 list.)
 
 - **Red-teaming** = adversarially probing a system for harmful or incorrect behaviour, then turning what you find into **regression tests**.
   Sources: Ganguli et al. 2022, [arXiv:2209.07858](https://arxiv.org/abs/2209.07858); for automated adversarial suffixes, Zou et al. 2023, [arXiv:2307.15043](https://arxiv.org/abs/2307.15043).

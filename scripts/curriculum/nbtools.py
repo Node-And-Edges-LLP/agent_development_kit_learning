@@ -56,7 +56,7 @@ def header(mid, title, chapter, minutes, objectives, reads, roadmap):
         code("""
         %load_ext autoreload
         %autoreload 2
-        from _support import check, live, complete, llm_config, ScriptedLLM
+        from _support import check, expect, live, complete, llm_config, ScriptedLLM
         """),
     ]
 
@@ -77,6 +77,66 @@ def footer(mid, reflections, stage2):
         md("## 🏁 Complete the module\nRuns only if every ✅ check in this notebook passed. Then ticks the module in `PROGRESS.md`."),
         code(f'complete("{mid}")'),
     ]
+
+
+def _bullets(items) -> str:
+    return "\n".join(f"- {i}" for i in items)
+
+
+def task_card(ex_id: str, title: str, goal: str, examples: list[tuple[str, str]], plan: list[str],
+              edge_cases: list[str], checks: list[str], concepts: str = "") -> dict:
+    """Markdown 'task card' shown before an exercise: goal, examples, plain-English plan, what the checks test."""
+    ex = "\n".join(f"| `{a}` | `{b}` |" for a, b in examples)
+    steps = "\n".join(f"{i}. {p}" for i, p in enumerate(plan, 1))
+    know = f"\n**You'll use:** {concepts}\n" if concepts else ""
+    return md(f"""
+## 🛠️ Exercise {ex_id}: {title}
+
+**Goal:** {goal}
+{know}
+| Input | Expected output |
+|---|---|
+{ex}
+
+**Plan (in plain English):**
+{steps}
+
+**Edge cases the checks test:**
+{_bullets(edge_cases)}
+
+**Checks for this exercise:** {", ".join(f"`{c}`" for c in checks)}
+
+> Try it yourself first. Open the hints below one at a time, only when you're stuck.
+""".replace("\n        ", "\n"))
+
+
+HINT_LABELS = ["💡 Hint 1: what to think about", "🧭 Hint 2: which tools to use", "🧩 Hint 3: pseudo-code"]
+
+
+def hints(*levels: str) -> dict:
+    """Collapsible hints, opened one at a time. Convention: concept → approach → pseudo-code (never a full solution)."""
+    blocks = []
+    for label, text in zip(HINT_LABELS, levels):
+        blocks.append(f"<details>\n<summary><b>{label}</b></summary>\n\n{textwrap.dedent(text).strip()}\n\n</details>")
+    return md("\n\n".join(blocks) + "\n\nStill stuck? Ask Claude Code for a hint about this exercise, e.g. *\"hint for M00 exercise 0.1\"*.")
+
+
+def takeaways(points: list[str], glossary: dict[str, str], can_now: list[str]) -> dict:
+    """End-of-module recap: key takeaways, mini glossary, 'you can now' checklist."""
+    gl = "\n".join(f"| **{k}** | {v} |" for k, v in glossary.items())
+    can = "\n".join(f"- [ ] {c}" for c in can_now)
+    return md(f"""
+## 📌 Key takeaways
+{_bullets(points)}
+
+## 📖 Mini glossary
+| Term | Meaning |
+|---|---|
+{gl}
+
+## ✅ You can now…
+{can}
+""")
 
 
 def notebook(cells) -> dict:
