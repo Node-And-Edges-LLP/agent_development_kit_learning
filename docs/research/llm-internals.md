@@ -17,12 +17,12 @@
 | MQA | one shared | Shazeer 2019, [arXiv:1911.02150](https://arxiv.org/abs/1911.02150) |
 | GQA | groups of query heads share one | Ainslie et al. 2023, [arXiv:2305.13245](https://arxiv.org/abs/2305.13245) |
 | MLA | K/V compressed into a low-rank latent | DeepSeek-V2 2024, [arXiv:2405.04434](https://arxiv.org/abs/2405.04434) |
-| Sliding-window / hybrid local-global | some layers only see a recent window | e.g. Gemma 4 (window of 512 or 1024 tokens), [model card](https://ai.google.dev/gemma/docs/core/model_card_4) |
+| Sliding-window / hybrid local-global | some layers only see a recent window | e.g. Gemma 4 (window of 512 or 1024 tokens), [model card](https://gemma.ai/models/gemma-4/model-card/) |
 
 ## Mixture of Experts
 A router sends each token to the top-k of N expert FFNs: you get many parameters, but only a few are active per token.
 Sources: Shazeer et al. 2017, [arXiv:1701.06538](https://arxiv.org/abs/1701.06538); Switch Transformer, [arXiv:2101.03961](https://arxiv.org/abs/2101.03961); Mixtral, [arXiv:2401.04088](https://arxiv.org/abs/2401.04088).
-A current example: Gemma 4 26B A4B has 128 experts, 8 active plus 1 shared, about 3.8B active parameters. Every parameter still has to fit in memory ([model card](https://ai.google.dev/gemma/docs/core/model_card_4), checked 2026-12-17).
+A current example: Gemma 4 26B A4B has 128 experts, 8 active plus 1 shared, about 3.8B active parameters. Every parameter still has to fit in memory ([model card](https://gemma.ai/models/gemma-4/model-card/), checked 2026-12-17).
 
 ## Training pipeline
 pre-training (next token) → **SFT** (instruction data) → preference tuning: **RLHF** (InstructGPT, [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)) or **DPO** ([arXiv:2305.18290](https://arxiv.org/abs/2305.18290))

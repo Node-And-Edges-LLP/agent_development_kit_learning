@@ -123,16 +123,33 @@ class FakeEmbedder:
 
 
 # --------------------------------------------------------------------------- checks
-def check(name: str, fn: Callable[[], Any] | bool) -> bool:
+class CheckFailed(AssertionError):
+    """Raised by ``expect`` with a readable expected-vs-got message."""
+
+
+def expect(actual: Any, expected: Any, what: str = "result") -> bool:
+    """Compare and explain: return True if equal, else raise CheckFailed showing both values.
+
+    Use inside a check:  check("adds", lambda: expect(add(2, 3), 5, "add(2, 3)"))
+    """
+    if actual == expected:
+        return True
+    raise CheckFailed(f"{what}\n      expected: {expected!r}\n      got:      {actual!r}")
+
+
+def check(name: str, fn: Callable[[], Any] | bool, hint: str | None = None) -> bool:
     """Run a check. ``fn`` may be a bool or a zero-arg callable that returns truthy / raises.
 
+    On failure it prints why (not implemented / expected-vs-got / the exception and line) and, if given, ``hint``.
     Rerunning a check with the same name overwrites its previous result.
     """
     try:
         ok = bool(fn() if callable(fn) else fn)
-        detail = ""
+        detail = "" if ok else " (the check's condition was False: compare your output with the docstring)"
     except NotImplementedError:
-        ok, detail = False, " (not implemented yet)"
+        ok, detail = False, " (not implemented yet: replace the `raise NotImplementedError` line)"
+    except CheckFailed as exc:
+        ok, detail = False, f"\n      {exc}"
     except Exception as exc:  # noqa: BLE001 - we want to show any failure to the learner
         ok = False
         tb = traceback.extract_tb(exc.__traceback__)
@@ -140,6 +157,8 @@ def check(name: str, fn: Callable[[], Any] | bool) -> bool:
         detail = f" ({type(exc).__name__}: {exc}{where})"
     _RESULTS[name] = ok
     print(f"{'✅' if ok else '❌'} {name}{detail}")
+    if not ok and hint:
+        print(f"      💡 {hint}")
     return ok
 
 

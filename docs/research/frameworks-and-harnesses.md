@@ -6,13 +6,13 @@
 ## Frameworks (PyPI versions checked 2026-12-17)
 | Framework | Style | Version |
 |---|---|---|
-| **Pydantic AI** (used in M17) | typed agents, `@agent.tool`, `FunctionModel`/`TestModel` for offline tests, any OpenAI-compatible endpoint incl. Ollama | `pydantic-ai-slim` 2.82.0 |
+| **Pydantic AI** (used in M17) | typed agents, `@agent.tool`, `FunctionModel`/`TestModel` for offline tests, any OpenAI-compatible endpoint incl. Ollama | `pydantic-ai-slim` 2.82.0 installed; 2.83.0 on PyPI (checked 2026-12-21). V2 replaced `MCPServerStdio` with `pydantic_ai.mcp.MCPToolset` (needs the `[mcp]` extra) |
 | LangGraph | graph/state-machine runtime with checkpoints (cf. M16 `Graph`) | 1.3.4 |
 | OpenAI Agents SDK | agents, handoffs, guardrails, tracing | `openai-agents` 0.27.0 |
 | smolagents | CodeAct-style code agents (cf. M16) | 1.26.1 |
 | also: LlamaIndex, CrewAI, AutoGen/AG2, Haystack, Google ADK, Claude Agent SDK | n/a | not pinned |
 
-⚠️ The **OpenAI Assistants API** (named in roadmap.sh) was deprecated in favour of the Responses API. Check OpenAI's current deprecation page for the sunset date before teaching it.
+⚠️ The **OpenAI Assistants API** (named in roadmap.sh) was deprecated on 2025-08-26 and **shut down on 2026-08-26**. Its replacements are the Responses API plus the Conversations API ([deprecations](https://developers.openai.com/api/docs/deprecations), checked 2026-12-21).
 Why Pydantic AI for the exercise: it runs fully offline in tests (`FunctionModel` ≈ our `ScriptedLLM`), it talks to Ollama, and it is small enough to read.
 
 ## Harnesses (book bonus guide)

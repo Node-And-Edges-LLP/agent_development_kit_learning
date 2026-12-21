@@ -3,6 +3,39 @@
 Newest first. Each entry: what changed, why, sources, and **what to do if you're already in progress**.
 How to add entries: [guides/updating-the-curriculum.md](guides/updating-the-curriculum.md).
 
+## 2026-12-21: Richer explanations rolled out to all Stage 1 modules (M02–M17)
+
+The M00/M01 pilot format now covers every Stage 1 notebook. Each module has a full concept section (why it matters, analogy, diagram, worked example, misconceptions, dated sources), a task card and three-level pseudo-code hints for every exercise, "try it first" cells, expected-vs-got checks with hints, and a takeaways/glossary wrap-up.
+- **Unchanged:** every `%%writefile` cell (signatures, docstrings, TODO stubs) is byte-identical, and every check name is kept. Conditions became `expect(...)` comparisons without loosening.
+- **Robustness:** setup lines that used to crash a whole check cell when an exercise was unfinished (M06, M07, M08, M10, M11, M12) now report "not implemented yet" instead, so the other checks still run.
+- **Two checks tightened:** M05's overlap check now also tests overlap > size. M16's "PlanExecute re-raises" check no longer passes on the unimplemented stub.
+- **Facts corrected (checked 2026-12-21):**
+  - **M08** now teaches MCP revision **2026-07-28**: stateless, `server/discover`, no `Mcp-Session-Id`, tasks moved to an extension. The exercise still uses `session.initialize()` for mcp 1.x/2.x compatibility, and the notebook explains the difference. (This fixes the drift noted on 2026-12-18 for M08; S2-M6 is code-level and unaffected.)
+  - **M14/M15** cite the OWASP Top 10 for LLM Applications **2026** (published 4 Aug 2026).
+  - **M17:** the OpenAI Assistants API was **shut down on 2026-08-26**. Pydantic AI 2.x replaced `MCPServerStdio` with `MCPToolset`.
+  - **M12:** A2A v1.0.1 details (full task states, Agent Card at `/.well-known/agent-card.json`).
+  - **M10:** the Agent Skills spec requires lowercase-hyphen names that match the folder, so `meeting_notes` is flagged as a misconception.
+  - **M07:** OpenAI now recommends the Responses API.
+  - **M02:** `max_completion_tokens`, and provider-specific `reasoning_effort` values.
+  - Plus many new primary citations (arXiv, vendor engineering posts).
+- **Research notes updated:** `multi-agent-protocols.md`, `safety-red-teaming.md`, `frameworks-and-harnesses.md`, `llm-internals.md` (new Gemma 4 model-card URL), and `production-agent-engineering.md` (OWASP 2026).
+- **Time estimates** grew to match the extra material (e.g. M15 90 → 110 min).
+- **Open spec question (not changed):** M02's `think=False` maps to `reasoning_effort="none"`, which some providers reject. Decide when you reach M02 and S2-M1.
+- **Verified:** hidden reference solutions pass every check in all 19 notebooks; unsolved runs don't crash.
+- **If in progress:** nothing to redo; no module had been started.
+
+## 2026-12-21: Richer explanations, pilot (M00, M01)
+
+The learner asked for more explanation and better hints in Stage 1. Pilot of the new module format on M00 and M01:
+- **Concept sections:** why it matters, an analogy, a diagram, a worked example (a real request and response; a step-by-step loop trace), common misconceptions, dated sources.
+- **Task card per exercise** (`nbtools.task_card`): goal, input → output examples, a plain-English plan, the edge cases the checks test, and which checks apply.
+- **Three-level collapsible hints** (`nbtools.hints`): what to think about → which tools to use → pseudo-code. Never a full solution.
+- **"Try it first" cells** to explore the stdlib tools before each exercise, plus a **wrap-up** (`nbtools.takeaways`): key takeaways, a mini glossary, and a "you can now…" checklist.
+- **Better feedback:** `_support.expect(actual, expected, what)` prints expected vs got; `check(..., hint=...)` prints a hint on failure, and a false result now says so instead of a bare ❌. Backward compatible with existing notebooks.
+- Facts re-checked 2026-12-21: Ollama's OpenAI-compatible fields (`max_tokens`, `max_completion_tokens`, `stop`, `temperature`), and OpenAI's deprecation of `max_tokens` in favour of `max_completion_tokens`. Ollama's compatibility layer doesn't list logprobs; M02b's live cell already handles that.
+- Verified: reference solutions pass all M00 (2) and M01 (5) checks. The notebooks behave cleanly when not yet implemented.
+- **If in progress:** nothing to redo; M00 and M01 were regenerated before being started. Rollout to M02–M17 follows after review.
+
 ## 2026-12-18: Stage 4 · Production agent engineering (P01–P12)
 
 From the learner's proposal ("Essential production-level AI agent concepts to add"). All 22 concepts were verified against primary sources and placed into 12 modules. Note: [research/production-agent-engineering.md](research/production-agent-engineering.md).
